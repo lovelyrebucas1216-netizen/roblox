@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Roblox | Login</title>
+    <style>
+        body { background-color: #191B1D; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .login-box { background: #2B2D2F; padding: 40px; border-radius: 8px; text-align: center; width: 350px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        h1 { font-size: 24px; margin-bottom: 20px; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #444; border-radius: 4px; background: #393B3D; color: white; }
+        button { width: 100%; padding: 12px; background: #0084FF; border: none; border-radius: 4px; color: white; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #0074E0; }
+        
+        /* The Troll Screen - Hidden at first */
+        #troll-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: black; display: none; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        #troll-text { font-size: 300px; font-weight: bold; color: red; text-shadow: 0 0 20px #ff0000; }
+        #troll-msg { font-size: 24px; color: white; margin-top: -50px; }
+    </style>
+</head>
+<body>
+
+    <div id="login-form" class="login-box">
+        <h1>Login to Roblox</h1>
+        <input type="text" placeholder="Username" id="user">
+        <input type="password" placeholder="Password" id="pass">
+        <button onclick="startTroll()">Log In</button>
+    </div>
+
+    <div id="troll-screen">
+        <div id="troll-text">67</div>
+        <div id="troll-msg">ACCESS DENIED: USER HAS BEEN TROLLED</div>
+    </div>
+
+    <script>
+        function startTroll() {
+            // Get values (we don't actually use them, just to make it look real)
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+
+            if(u === "" || p === "") {
+                alert("Please enter username and password!");
+                return;
+            }
+
+            // Hide the login and show the 67 screen
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('troll-screen').style.display = 'flex';
+
+            // Optional: Add a funny sound effect here if you want!
+        }
+    </script>
+</body>
+</html>
